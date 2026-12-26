@@ -1,0 +1,10 @@
+{
+  "description": "Physical Faraday cage against passive EM leakage — sum-in-dB is correct here",
+  "layers": [
+    { "name": "outer mesh",       "score": 40, "unit": "dB", "threat_model": "passive", "independent": true,
+      "notes": "conductive mesh, skin depth argument" },
+    { "name": "inner foil layer", "score": 30, "unit": "dB", "threat_model": "passive", "independent": true },
+    { "name": "gasket seal",      "score": 15, "unit": "dB", "threat_model": "passive", "independent": true,
+      "notes": "seam attenuation" }
+  ]
+}

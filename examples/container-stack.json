@@ -1,0 +1,15 @@
+{
+  "description": "Container hardening under the adversarial model — corrects the sum-in-dB approach from EM analogy",
+  "layers": [
+    { "name": "namespaces",  "score": 40, "unit": "bits", "threat_model": "adversarial",
+      "notes": "PID/NET/MNT/UTS/IPC/USER/CGROUP — one escape suffices" },
+    { "name": "cgroups",     "score": 45, "unit": "bits", "threat_model": "adversarial",
+      "notes": "CVE-2022-0492 class demonstrated cgroup release_agent escape" },
+    { "name": "seccomp",     "score": 35, "unit": "bits", "threat_model": "adversarial",
+      "notes": "Docker default blocks ~44 syscalls; wide surface if unconfined" },
+    { "name": "capabilities","score": 50, "unit": "bits", "threat_model": "adversarial",
+      "notes": "cap-add=ALL nullifies this" },
+    { "name": "runc",        "score": 30, "unit": "bits", "threat_model": "adversarial",
+      "notes": "CVE-2019-5736 / CVE-2024-21626 / CVE-2025-31133 series" }
+  ]
+}

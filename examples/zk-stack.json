@@ -1,0 +1,15 @@
+{
+  "description": "PLONK/Plonky2 stack in the adversarial model — Poseidon2 pins the bound at ~95 bits",
+  "layers": [
+    { "name": "arithmetization", "score": 128, "unit": "bits", "threat_model": "adversarial",
+      "notes": "PLONK gate/permutation constraints; bound from field size" },
+    { "name": "FRI",              "score": 100, "unit": "bits", "threat_model": "adversarial",
+      "notes": "FRI proximity gap with typical FriConfig" },
+    { "name": "Poseidon2",        "score":  95, "unit": "bits", "threat_model": "adversarial",
+      "notes": "BBLP22 instance ~2^95, Least Authority marked Unresolved" },
+    { "name": "Fiat-Shamir",      "score": 128, "unit": "bits", "threat_model": "adversarial",
+      "notes": "assuming complete transcript per Frozen Heart checklist" },
+    { "name": "impl",             "score": 120, "unit": "bits", "threat_model": "adversarial",
+      "notes": "informal upper bound; excludes CVE-2025-24802-class regressions" }
+  ]
+}
